@@ -8,7 +8,7 @@
 # Alternatively, you can swap the image names to test with public node images, but it is recommended to use hardened images for better security.
 
 # Build stage
-FROM dhi.io/node:24-alpine3.23-dev@sha256:46ca2931c263986bd0dd5bc7d4189ae4a54c9bfd2aea30763f7774a0c8149620 AS build
+FROM dhi.io/node:24-alpine3.23-dev@sha256:4d06af03ea68e49f038eba7c66c85dc767bb65836ccf4b09e756e0c1185e28f5 AS build
 #FROM node:24-alpine3.23 AS build
 
 ENV NODE_ENV=production
@@ -18,7 +18,7 @@ COPY package.json package-lock.json ./
 RUN npm ci --omit=dev && mkdir -p node_modules
 
 # Runtime stage
-FROM dhi.io/node:24-alpine3.23@sha256:056085462c7ee6d47db4e10ab26a9ff63c6cb4c1b88473096ec9c3660345cb54 AS runtime
+FROM dhi.io/node:24-alpine3.23@sha256:c69cfc68ad97f68d46946f2280d012a886aaf1e3c17f8f1b3a06b5485d117708 AS runtime
 #FROM node:24-alpine3.23 AS runtime
 
 ENV NODE_ENV=production
