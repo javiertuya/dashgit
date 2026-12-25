@@ -8,7 +8,7 @@
 # Alternatively, you can swap the image names to test with public node images, but it is recommended to use hardened images for better security.
 
 # Build stage
-FROM dhi.io/node:24-alpine3.23-dev@sha256:201852f59538a3eb2379227807499f74f03b28476292ef269f39ed8a29e23708 AS build
+FROM dhi.io/node:24-alpine3.23-dev@sha256:1d019043f67854b2ac882fe0a35ed4d4c78fe0649bdb3f48558f4af8848c618a AS build
 #FROM node:24-alpine3.23 AS build
 
 ENV NODE_ENV=production
