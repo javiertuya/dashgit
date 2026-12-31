@@ -3,6 +3,21 @@ import { wiRender } from '../app/WiViewRender.js'
 import { notifCache } from '../app/core/NotifCache.js'
 
 describe('TestWiViewRender - Label rendering', function () {
+  it('renders the description as plain text in the label tooltip', function () {
+    const label = { name: 'A & B', color: '0052cc', description: 'Use "docs" for A & B <examples>' };
+    const html = wiRender.labels2html('org/repo', [label]);
+    assert.ok(html.includes('title="Use &quot;docs&quot; for A &amp; B &lt;examples&gt;"'));
+    assert.ok(html.includes('data-colorkey="org/repo-A &amp; B"'));
+    assert.ok(html.endsWith('>A &amp; B</span>'));
+  });
+
+  it('omits empty tooltips for labels without descriptions', function () {
+    for (const description of [undefined, null, '', '  ']) {
+      const html = wiRender.labels2html('org/repo', [{ name: 'bug', color: 'ff0000', description }]);
+      assert.ok(!html.includes('title='));
+    }
+  });
+
   it('renders issue type labels with named colors without invalid # prefix', function () {
     const html = wiRender.gitlabel2html('giis-uniovi/test-update', 'Bug', 'red', true);
     assert.ok(html.includes('background-color:#ffffff;'));

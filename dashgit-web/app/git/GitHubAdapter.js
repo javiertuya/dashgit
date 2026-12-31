@@ -58,7 +58,8 @@ const gitHubAdapter = {
     for (let label of item.labels ?? [])
       labels.push(label);
     for (let label of labels)
-      m.addLastItemLabel(label.name, label.color, label.isIssueType === true, label.isPriority === true);
+      m.addLastItemLabel(label.name, label.color, label.isIssueType === true, label.isPriority === true,
+        label.description);
   },
   addActionToPullRequestItems: function (responseItems, action) {
     for (let item of responseItems) {
