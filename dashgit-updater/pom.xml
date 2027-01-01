@@ -72,18 +72,18 @@
 		<dependency>
 			<groupId>org.springframework</groupId>
 			<artifactId>spring-web</artifactId>
-			<version>7.1.0</version>
+			<version>7.1.1</version>
 		</dependency>
 		<dependency>
 			<groupId>org.apache.httpcomponents.client5</groupId>
 			<artifactId>httpclient5</artifactId>
-			<version>5.6.5</version>
+			<version>5.7</version>
 		</dependency>
 
 		<dependency>
 			<groupId>org.kohsuke</groupId>
 			<artifactId>github-api</artifactId>
-			<version>1.330</version>
+			<version>1.331</version>
 		</dependency>
 		<dependency>
 			<groupId>org.gitlab4j</groupId>
@@ -93,7 +93,7 @@
 		<dependency>
 			<groupId>org.eclipse.jgit</groupId>
 			<artifactId>org.eclipse.jgit</artifactId>
-			<version>7.8.1.202611041320-r</version>
+			<version>8.0.0.202612020050-r</version>
 		</dependency>
 
 	</dependencies>
