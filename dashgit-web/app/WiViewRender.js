@@ -170,7 +170,7 @@ const wiRender = {
     return String(text ?? "").replaceAll("&", "&amp;").replaceAll('"', "&quot;")
       .replaceAll("<", "&lt;").replaceAll(">", "&gt;");
   },
-  gitlabel2html: function (repoName, name, color, isIssueType = false, isPriority = false, description) {
+  gitlabel2html: function (repoName, name, color, isIssueType = false, isPriority = false, description = "") {
     let cssClass = "badge rounded-pill";
     if (color == "") {
       color = "#888888"; //default if no color found

@@ -90,7 +90,7 @@ class Model {
       this.#index[item.uid] = item;
   }
 
-  addLastItemLabel(name, color, isIssueType = false, isPriority = false, description) {
+  addLastItemLabel(name, color, isIssueType = false, isPriority = false, description = "") {
     let label = { name: name, color: color };
     if (description?.trim())
       label.description = description;
