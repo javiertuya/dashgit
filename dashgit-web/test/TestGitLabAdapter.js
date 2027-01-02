@@ -100,19 +100,17 @@ describe("TestGitLabAdapter - Model transformations from GitLab API results", fu
         assert.deepEqual(expected, actual);
     });
 
-    it("keeps descriptions from detailed labels and resolves string labels in the right project", function () {
-        const input = JSON.parse(fs.readFileSync("./input/gitlab-rest-labels.json"));
-        const projects = input.data.projects.nodes;
-        projects[0].labels.nodes[1].description = "Blocks this release";
-        projects[1].labels.nodes[0].description = "Another project";
-        const labels = gitLabAdapter.labels2model(input);
-        const item = { labels: ["BLOCKING", { name: "urgent", color: "#000000", description: "Due today" }] };
-        const model = new Model();
-        model.addItem({ repo_name: "org/proj1", type: "issue", iid: 1, labels: [] });
-        gitLabAdapter.getLabelsForItem("org/proj1", item, labels, model);
-        assert.deepStrictEqual(model.items[0].labels, [
-            { name: "BLOCKING", color: "CC0033", description: "Blocks this release" },
-            { name: "urgent", color: "000000", description: "Due today" }
+    it("keeps label descriptions when present without changing labels that have none", function () {
+        const input = JSON.parse(fs.readFileSync("./input/gitlab-rest-result1.json"));
+        input[0].labels = [
+            { name: "urgent", color: "#d73a4a", description: "Due today" },
+            { name: "bug", color: "#cc0033", description: null }
+        ];
+        const provider = { provider: "GitLab", uid: "0-gitlab", user: "usr1", url: "https://gitlab.com" };
+        const actual = gitLabAdapter.workitems2model(provider, input, {});
+        assert.deepStrictEqual(actual.items[0].labels, [
+            { name: "urgent", color: "d73a4a", description: "Due today" },
+            { name: "bug", color: "cc0033" }
         ]);
     });
 

@@ -40,7 +40,7 @@ const gitLabAdapter = {
       // GitLab may return labels as strings or as objects when with_labels_details=true
       let issueTypeLabel = this.issueTypeLabel(item);
       if (issueTypeLabel != null)
-        model.addLastItemLabel(issueTypeLabel.name, issueTypeLabel.color, true);
+        model.addLastItemLabel(issueTypeLabel.name, issueTypeLabel.color, "", true);
       this.getLabelsForItem(common.repoName, item, allLabels, model);
     }
     return model;
@@ -133,12 +133,19 @@ const gitLabAdapter = {
 
   getLabelsForItem: function (repoName, item, allLabels, model) {
     for (let label of this.safe(item?.labels)) {
-      const name = typeof label === "string" ? label : label?.name;
-      if (!name)
+      let name = "";
+      let color = "";
+      if (typeof label === "string") {
+        name = label;
+        if (allLabels?.[this.getLabelId(repoName, name)] != undefined)
+          color = allLabels[this.getLabelId(repoName, name)].color;
+      } else if (label != null && typeof label === "object") {
+        name = label.name ?? "";
+        color = label.color ?? "";
+      }
+      if (name === "")
         continue;
-      const details = typeof label === "string" ? allLabels?.[this.getLabelId(repoName, name)] : label;
-      const color = String(details?.color ?? "").replace("#", "");
-      model.addLastItemLabel(name, color, false, false, details?.description);
+      model.addLastItemLabel(name, String(color).replace("#", ""), label.description);
     }
   },
 
@@ -164,12 +171,8 @@ const gitLabAdapter = {
     for (let proj of this.safe(gqlresponse?.data?.projects?.nodes)) {
       const repoName = proj.fullPath;
       if (!proj.archived)
-        for (let label of proj.labels.nodes) {
-          const details = { color: label.color };
-          if (label.description?.trim())
-            details.description = label.description;
-          labels[this.getLabelId(repoName, label.title)] = details;
-        }
+        for (let label of proj.labels.nodes)
+          labels[this.getLabelId(repoName, label.title)] = { color: label.color };
     }
     return labels;
   },

@@ -88,7 +88,7 @@ const gitLabGraphql = {
           id, name, fullPath, lastActivityAt, webUrl,
           labels(includeAncestorGroups:true) {
             nodes { 
-              color, title, description
+              color, title
             }
           }
         }

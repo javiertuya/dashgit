@@ -500,14 +500,11 @@ const wiView = {
     const target = this.selectActiveTarget();
     const items = $(`#${this.getPanelId(target, providerId)}`).find(".badge-color-undefined");
     for (let item of items) {
-      const badge = $(item);
-      const details = allLabels[badge.attr("data-colorkey")];
-      if (details != undefined) {
-        const color = wiRender.normalizeColor(details.color);
-        badge.attr("style", wiRender.getLabelStyle(badge.text(), color));
-        if (details.description)
-          badge.attr("title", details.description);
-        badge.removeClass("badge-color-undefined"); //do not check this again
+      let key = $(item).attr("data-colorkey");
+      if (allLabels[key] != undefined) {
+        const color = allLabels[key].color.replace("#", "");
+        $(item).attr("style", wiRender.getLabelStyle($(item).text(), color));
+        $(item).removeClass("badge-color-undefined"); //do not check this again
       }
     }
   },

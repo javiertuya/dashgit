@@ -119,8 +119,8 @@ const wiRender = {
   labels2html: function (repoName, labels) {
     let html = "";
     for (let label of labels)
-      html += " " + this.gitlabel2html(repoName, label.name, label.color,
-        label.isIssueType === true, label.isPriority === true, label.description);
+      html += " " + this.gitlabel2html(repoName, label.name, label.color, label.description,
+        label.isIssueType === true, label.isPriority === true);
     return html;
   },
 
@@ -170,7 +170,7 @@ const wiRender = {
     return String(text ?? "").replaceAll("&", "&amp;").replaceAll('"', "&quot;")
       .replaceAll("<", "&lt;").replaceAll(">", "&gt;");
   },
-  gitlabel2html: function (repoName, name, color, isIssueType = false, isPriority = false, description = "") {
+  gitlabel2html: function (repoName, name, color, description = "", isIssueType = false, isPriority = false) {
     let cssClass = "badge rounded-pill";
     if (color == "") {
       color = "#888888"; //default if no color found
@@ -196,7 +196,7 @@ const wiRender = {
     }
     //a custom attribute colorkey is set to allow locate labels in data from cache
     const key = this.escapeLabelText(`${repoName}-${name}`);
-    const title = description?.trim() ? ` title="${this.escapeLabelText(description)}"` : "";
+    const title = description ? ` title="${this.escapeLabelText(description)}"` : "";
     return `<span class="${cssClass}" style="${style}" data-colorkey="${key}"${title}>${displayName}</span>`;
   },
   knownIssueTypeIcon: function(name) {

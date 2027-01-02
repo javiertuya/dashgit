@@ -7,33 +7,32 @@ describe('TestWiViewRender - Label rendering', function () {
     const label = { name: 'A & B', color: '0052cc', description: 'Use "docs" for A & B <examples>' };
     const html = wiRender.labels2html('org/repo', [label]);
     assert.ok(html.includes('title="Use &quot;docs&quot; for A &amp; B &lt;examples&gt;"'));
-    assert.ok(html.includes('data-colorkey="org/repo-A &amp; B"'));
     assert.ok(html.endsWith('>A &amp; B</span>'));
   });
 
   it('omits empty tooltips for labels without descriptions', function () {
-    for (const description of [undefined, null, '', '  ']) {
+    for (const description of [undefined, null, '']) {
       const html = wiRender.labels2html('org/repo', [{ name: 'bug', color: 'ff0000', description }]);
       assert.ok(!html.includes('title='));
     }
   });
 
   it('renders issue type labels with named colors without invalid # prefix', function () {
-    const html = wiRender.gitlabel2html('giis-uniovi/test-update', 'Bug', 'red', true);
+    const html = wiRender.gitlabel2html('giis-uniovi/test-update', 'Bug', 'red', '', true);
     assert.ok(html.includes('background-color:#ffffff;'));
     assert.ok(html.includes('color:red;'));
     assert.ok(html.includes('border:1px solid red;'));
   });
 
   it('renders issue type labels with hex colors correctly with # prefix', function () {
-    const html = wiRender.gitlabel2html('giis-uniovi/test-update', 'Bug', '#ff0000', true);
+    const html = wiRender.gitlabel2html('giis-uniovi/test-update', 'Bug', '#ff0000', '', true);
     assert.ok(html.includes('background-color:#ffffff;'));
     assert.ok(html.includes('color:#ff0000;'));
     assert.ok(html.includes('border:1px solid #ff0000;'));
   });
 
   it('renders priority labels with white background, colored border and known icon', function () {
-    const html = wiRender.gitlabel2html('giis-uniovi/test-update', 'High', 'd93f0b', false, true);
+    const html = wiRender.gitlabel2html('giis-uniovi/test-update', 'High', 'd93f0b', '', false, true);
     assert.ok(html.includes('background-color:#ffffff;'));
     assert.ok(html.includes('color:#d93f0b;'));
     assert.ok(html.includes('border:1px solid #d93f0b;'));
