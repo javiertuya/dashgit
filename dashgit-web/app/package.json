@@ -5,6 +5,6 @@
   "dependencies": {
     "@octokit/rest": "22.0.1",
     "@octokit/graphql": "9.0.6",
-    "@gitbeaker/rest": "44.1.10"
+    "@gitbeaker/rest": "44.2.4"
   }
 }
