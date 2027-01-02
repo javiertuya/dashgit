@@ -40,7 +40,7 @@ const gitLabAdapter = {
       // GitLab may return labels as strings or as objects when with_labels_details=true
       let issueTypeLabel = this.issueTypeLabel(item);
       if (issueTypeLabel != null)
-        model.addLastItemLabel(issueTypeLabel.name, issueTypeLabel.color, true);
+        model.addLastItemLabel(issueTypeLabel.name, issueTypeLabel.color, "", true);
       this.getLabelsForItem(common.repoName, item, allLabels, model);
     }
     return model;
@@ -145,7 +145,7 @@ const gitLabAdapter = {
       }
       if (name === "")
         continue;
-      model.addLastItemLabel(name, String(color).replace("#", ""));
+      model.addLastItemLabel(name, String(color).replace("#", ""), label.description);
     }
   },
 

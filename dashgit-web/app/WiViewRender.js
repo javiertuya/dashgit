@@ -119,7 +119,8 @@ const wiRender = {
   labels2html: function (repoName, labels) {
     let html = "";
     for (let label of labels)
-      html += " " + this.gitlabel2html(repoName, label.name, label.color, label.isIssueType === true, label.isPriority === true);
+      html += " " + this.gitlabel2html(repoName, label.name, label.color, label.description,
+        label.isIssueType === true, label.isPriority === true);
     return html;
   },
 
@@ -165,7 +166,11 @@ const wiRender = {
       return `opacity:0.9`;
   },
 
-  gitlabel2html: function (repoName, name, color, isIssueType = false, isPriority = false) {
+  escapeLabelText: function (text) {
+    return String(text ?? "").replaceAll("&", "&amp;").replaceAll('"', "&quot;")
+      .replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+  },
+  gitlabel2html: function (repoName, name, color, description = "", isIssueType = false, isPriority = false) {
     let cssClass = "badge rounded-pill";
     if (color == "") {
       color = "#888888"; //default if no color found
@@ -173,7 +178,7 @@ const wiRender = {
     }
     let normalizedColor = this.normalizeColor(color);
     let style;
-    let displayName = name;
+    let displayName = this.escapeLabelText(name);
     if (isIssueType || isPriority) {
       // Issue types and priority (issue field) are rendered with a white background and a colored
       // border/text, each with its own set of known icons
@@ -185,12 +190,14 @@ const wiRender = {
 
       const icon = isPriority ? this.knownPriorityIcon(name) : this.knownIssueTypeIcon(name);
       if (icon != "")
-        displayName = icon + " " + name;
+        displayName = icon + " " + displayName;
     } else {
       style = this.getLabelStyle(name, normalizedColor);
     }
     //a custom attribute colorkey is set to allow locate labels in data from cache
-    return `<span class="${cssClass}" style="${style}" data-colorkey="${repoName}-${name}">${displayName}</span>`;
+    const key = this.escapeLabelText(`${repoName}-${name}`);
+    const title = description ? ` title="${this.escapeLabelText(description)}"` : "";
+    return `<span class="${cssClass}" style="${style}" data-colorkey="${key}"${title}>${displayName}</span>`;
   },
   knownIssueTypeIcon: function(name) {
     if (name.toLowerCase() == "bug")

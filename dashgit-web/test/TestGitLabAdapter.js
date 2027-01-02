@@ -100,6 +100,20 @@ describe("TestGitLabAdapter - Model transformations from GitLab API results", fu
         assert.deepEqual(expected, actual);
     });
 
+    it("keeps label descriptions when present without changing labels that have none", function () {
+        const input = JSON.parse(fs.readFileSync("./input/gitlab-rest-result1.json"));
+        input[0].labels = [
+            { name: "urgent", color: "#d73a4a", description: "Due today" },
+            { name: "bug", color: "#cc0033", description: null }
+        ];
+        const provider = { provider: "GitLab", uid: "0-gitlab", user: "usr1", url: "https://gitlab.com" };
+        const actual = gitLabAdapter.workitems2model(provider, input, {});
+        assert.deepStrictEqual(actual.items[0].labels, [
+            { name: "urgent", color: "d73a4a", description: "Due today" },
+            { name: "bug", color: "cc0033" }
+        ]);
+    });
+
     it("Transform Gitlab GraphQL API labels", function () {
         let input = JSON.parse(fs.readFileSync("./input/gitlab-rest-labels.json"));
         let actual = gitLabAdapter.labels2model(input);

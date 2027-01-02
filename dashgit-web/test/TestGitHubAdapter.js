@@ -28,6 +28,18 @@ describe("TestGitHubAdapter - Model transformations from GitHub API results", fu
         assert.deepEqual(expected, actual);
     });
 
+    it("keeps label descriptions when present without changing labels that have none", function () {
+        const input = JSON.parse(fs.readFileSync("./input/github-rest-result1.json"));
+        input[0].labels = [
+            { name: "question", color: "d876e3", description: "More information is needed" },
+            { name: "bug", color: "d73a4a", description: null }
+        ];
+        const provider = { provider: "GitHub", uid: "0-github", user: "usr1", url: "https://github.com" };
+        const actual = gitHubAdapter.workitems2model(provider, input);
+        assert.strictEqual(actual.items[0].labels[0].description, "More information is needed");
+        assert.deepStrictEqual(actual.items[0].labels[1], { name: "bug", color: "d73a4a" });
+    });
+
     //Rest API with actions: Same as before, but calling the method to add the actions and then the transformation
     it("Transform GitHub REST API results with actions", function () {
         let input = JSON.parse(fs.readFileSync("./input/github-rest-result1.json"));
